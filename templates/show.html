@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="box" id="loader-view">
+    <p>Loading and decrypting paste...</p>
+</div>
+
+<div class="box" id="password-view" style="display:none;">
+    <h1>Password Required</h1>
+    <p>This paste is password protected.</p>
+    <input type="password" id="decrypt-password" placeholder="Password">
+    <button id="decrypt-btn">Decrypt</button>
+    <p id="password-error" style="color:red; display:none;">Wrong password</p>
+</div>
+
+<div class="box" id="error-view" style="display:none;">
+    <h1>Error</h1>
+    <p id="error-message">Paste not found or has expired.</p>
+    <a href="/new">Create new paste</a>
+</div>
+
+<div class="box" id="paste-view" style="display:none;">
+    <h1>Decrypted Paste</h1>
+    <p id="burn-warning" style="display:none; color:orange;">Warning: This paste will burn after reading!</p>
+    <textarea id="decrypted-content" rows="10" readonly></textarea>
+    <a href="/new">Create new paste</a>
+</div>
+
+<script>
+    const PASTE_ID = "{{ paste_id }}";
+</script>
+{% endblock %}

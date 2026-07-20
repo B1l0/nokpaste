@@ -1,11 +1,1 @@
-/node_modules
-.DS_Store
-npm-debug.log*
-.idea
-dist
-cypress/screenshots
-cypress/videos
-translation_old.json
-public/.htaccess
-.scannerwork
-.env
+venv/
