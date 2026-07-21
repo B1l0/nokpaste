@@ -2,6 +2,7 @@
 
 {% block content %}
 <div class="box">
+    <div id="create-section">
     <h1>New Paste</h1>
     <textarea id="paste-content" rows="10" placeholder="Enter your text to encrypt..."></textarea>
 
@@ -30,5 +31,13 @@
     </div>
 
     <button id="create-btn">Encrypt & Send</button>
+    </div>
+    <div id="result-section" style="display:none; margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9;">
+        <h2>Paste Created!</h2>
+        <p>Share this link:</p>
+        <input type="text" id="paste-link" readonly style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: monospace;">
+        <button id="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('paste-link').value);">Copy Link</button>
+        <a href="/new" style="margin-left: 10px; text-decoration: none; color: #333; border: 1px solid #ccc; padding: 5px 10px; background-color: #eee; border-radius: 3px;">Create another</a>
+    </div>
 </div>
 {% endblock %}

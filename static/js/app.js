@@ -46,7 +46,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 const result = await response.json();
                 const pasteId = result.data;
 
-                window.location.href = `/${pasteId}#${encrypted.key}`;
+
+                const link = window.location.origin + `/${pasteId}#${encrypted.key}`;
+                document.getElementById('paste-link').value = link;
+                document.getElementById('create-section').style.display = 'none';
+                document.getElementById('result-section').style.display = 'block';
+
 
             } catch (err) {
                 console.error(err);
